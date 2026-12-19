@@ -162,3 +162,5 @@ RUN set -eux; \
 # add lpm to PATH
 ENV PATH="/opt/lpm/bin:$PATH"
 
+# link /etc/pki/tls/cert.pem to /etc/ssl/cert.pem
+RUN ln -s /etc/pki/tls/cert.pem /etc/ssl/cert.pem
