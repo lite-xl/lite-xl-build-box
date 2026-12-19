@@ -76,6 +76,13 @@ main() {
         fi
     done <<< "$(env | grep -o "^[^=]*")"
 
+    # add git safe directory so git runs inside the container
+    argv+=(
+        -e "GIT_CONFIG_KEY_${GIT_CONFIG_COUNT:-0}=safe.directory"
+        -e "GIT_CONFIG_VALUE_${GIT_CONFIG_COUNT:-0}=/github/workspace"
+        -e "GIT_CONFIG_COUNT=$(( "${GIT_CONFIG_COUNT:-0}" + 1 ))"
+    )
+
     # add important volumes
     # some directories here are taken from action steps that uses docker:// protocols
     DOCKER_HOST="${DOCKER_HOST:-unix:///var/run/docker.sock}"
