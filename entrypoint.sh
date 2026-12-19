@@ -58,7 +58,7 @@ main() {
     # load user set environment variables
     while IFS= read -r env; do
         # insert if it doesn't override important variables that can't be overriden
-        if ! [[ -v env_vars["$env"] ]]; then
+        if [[ -n "$env" && ! -v env_vars["$env"] ]]; then
             argv+=(-e "$env")
             env_vars["$env"]=1
         fi
